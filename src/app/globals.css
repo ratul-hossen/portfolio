@@ -53,6 +53,7 @@
   --color-warning-soft: var(--warning-soft);
   --color-nav: var(--nav);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-quran: var(--font-amiri-quran), "Amiri Quran", "Scheherazade New", serif;
 }
 
@@ -66,6 +67,12 @@ body {
   color: var(--fg);
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
+}
+
+/* Display serif for headlines: academic gravitas over the sans body. */
+.font-display {
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
 }
 
 ::selection {

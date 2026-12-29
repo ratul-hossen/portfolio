@@ -1,4 +1,6 @@
 import { About } from "@/components/sections/about";
+import { AudiencePathways } from "@/components/sections/audience-pathways";
+import { Credentials } from "@/components/sections/credentials";
 import { Canvas } from "@/components/sections/canvas";
 import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
@@ -43,6 +45,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero profile={profile} showAcademic={settings.showAcademicPage} />
+      <AudiencePathways />
       {sections.about.show ? (
         <About profile={profile} education={journey.filter((item) => item.kind === "education")} text={sections.about} />
       ) : null}
@@ -56,6 +59,7 @@ export default async function HomePage() {
       ) : null}
       {sections.projects.show ? <Projects projects={projects} text={sections.projects} /> : null}
       {sections.research.show ? <Research research={research} authorName={profile.name} text={sections.research} /> : null}
+      <Credentials />
       {sections.canvas.show ? <Canvas canvas={canvas} text={sections.canvas} /> : null}
       {sections.contact.show ? <Contact profile={profile} text={sections.contact} /> : null}
     </>

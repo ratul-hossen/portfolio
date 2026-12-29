@@ -5,6 +5,14 @@ import { ArrowUpRight } from "lucide-react";
 import type { JourneyItem } from "@/content/types";
 import { StatusBadge } from "@/components/ui/tag";
 import { getJourney, getProfile, getProjects, getResearch, getSettings } from "@/lib/content";
+import {
+  certifications,
+  competitionsAndConferences,
+  educationSummary,
+  languages as cvLanguages,
+  references,
+  semesterGpas,
+} from "@/content/credentials";
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
@@ -33,7 +41,7 @@ export default async function AcademicPage() {
       <div className="mx-auto max-w-3xl">
         <header className="border-b border-line pb-10">
           <p className="text-sm font-semibold text-accent">Academic Profile</p>
-          <h1 className="mt-3 text-5xl font-semibold tracking-tight">{profile.name}</h1>
+          <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight">{profile.name}</h1>
           <p className="mt-3 text-xl text-muted">{profile.headline}</p>
           <p className="mt-6 text-sm text-muted">
             {profile.location} ·{" "}
@@ -114,12 +122,87 @@ export default async function AcademicPage() {
           </div>
         </Block>
 
+        <Block title="Education summary (CV)">
+          <ul className="divide-y divide-line">
+            {educationSummary.map((item) => (
+              <li key={item.title} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 first:pt-0">
+                <div>
+                  <p className="font-semibold">{item.title}</p>
+                  <p className="text-sm text-muted">{item.organization}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm font-medium">{item.grade}</p>
+                  <p className="text-sm text-muted">{item.period}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <table className="mt-6 w-full max-w-sm text-sm">
+            <thead>
+              <tr className="text-left text-muted">
+                <th className="py-1.5 font-medium">DIU term</th>
+                <th className="py-1.5 text-right font-medium">GPA</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line border-t border-line">
+              {semesterGpas.map((grade) => (
+                <tr key={grade.term}>
+                  <td className="py-1.5">{grade.term}</td>
+                  <td className="py-1.5 text-right tabular-nums">{grade.gpa.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Block>
+
+        <Block title="Competitions & conferences">
+          <ul className="space-y-5">
+            {competitionsAndConferences.map((item) => (
+              <li key={item.title}>
+                <p className="font-semibold">
+                  {item.title} <span className="font-normal text-muted">— {item.result}, {item.year}</span>
+                </p>
+                <p className="mt-0.5 text-sm leading-relaxed text-muted">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block title="Certifications">
+          <ul className="space-y-4">
+            {certifications.map((cert) => (
+              <li key={cert.title}>
+                <p className="font-semibold">{cert.title}</p>
+                <p className="text-sm text-muted">
+                  {cert.issuer} · {cert.year}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
         <Block title="Languages">
           <ul className="grid gap-3 sm:grid-cols-3">
-            {profile.languages.map((language) => (
+            {cvLanguages.map((language) => (
               <li key={language.name} className="rounded-2xl bg-surface-2 p-4">
                 <p className="font-semibold">{language.name}</p>
                 <p className="text-sm text-muted">{language.level}</p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block title="References">
+          <ul className="space-y-5">
+            {references.map((reference) => (
+              <li key={reference.name}>
+                <p className="font-semibold">{reference.name}</p>
+                <p className="text-sm text-muted">
+                  {reference.role}, {reference.organization}
+                </p>
+                <a href={`mailto:${reference.email}`} className="text-sm font-medium text-accent hover:underline">
+                  {reference.email}
+                </a>
               </li>
             ))}
           </ul>
