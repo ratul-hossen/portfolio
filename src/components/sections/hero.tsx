@@ -3,6 +3,7 @@ import type { Profile } from "@/content/types";
 import { ButtonLink } from "@/components/ui/button";
 import { MediaRotator } from "@/components/ui/media-rotator";
 import { Reveal } from "@/components/ui/reveal";
+import { credentialStats } from "@/content/credentials";
 
 const isArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
 
@@ -47,7 +48,7 @@ export function Hero({ profile, showAcademic }: { profile: Profile; showAcademic
               )}
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 className="text-5xl font-semibold tracking-tight text-balance sm:text-7xl">{profile.name}</h1>
+              <h1 className="font-display text-5xl font-semibold tracking-tight text-balance sm:text-7xl">{profile.name}</h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-4 text-2xl font-medium tracking-tight text-muted sm:text-3xl">{profile.headline}</p>
@@ -69,6 +70,16 @@ export function Hero({ profile, showAcademic }: { profile: Profile; showAcademic
                   Academic profile <ArrowUpRight className="size-4" />
                 </ButtonLink>
               ) : null}
+            </Reveal>
+            <Reveal delay={0.25}>
+              <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 lg:grid-cols-4">
+                {credentialStats.map((stat) => (
+                  <div key={stat.label} className="flex flex-col">
+                    <dt className="order-2 mt-1 block text-[13px] leading-snug text-muted">{stat.label}</dt>
+                    <dd className="order-1 font-display text-2xl font-semibold tracking-tight">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
           </div>
 

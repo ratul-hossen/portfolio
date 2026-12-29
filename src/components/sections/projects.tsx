@@ -35,7 +35,14 @@ export function Projects({ projects, text }: { projects: Project[]; text: Sectio
                 />
               ) : null}
               <div className="flex items-center justify-between gap-4">
-                <span className="text-sm font-medium text-accent">{project.category}</span>
+                <span className="flex items-baseline gap-3">
+                  <span aria-hidden className="font-display text-lg font-semibold text-subtle">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                    {project.category}
+                  </span>
+                </span>
                 <StatusBadge status={project.status} />
               </div>
               <h3
@@ -50,7 +57,7 @@ export function Projects({ projects, text }: { projects: Project[]; text: Sectio
               <p className="mt-1 text-lg text-muted">{project.subtitle}</p>
               <p className="mt-5 max-w-2xl leading-relaxed text-pretty">{project.summary}</p>
               {project.presentedAt ? (
-                <p className="mt-4 text-sm font-medium text-muted">
+                <p className="mt-4 inline-flex w-fit rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
                   Presented at {project.presentedAt.split(" — ")[0]}
                 </p>
               ) : null}
