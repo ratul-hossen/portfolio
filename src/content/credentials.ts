@@ -31,9 +31,9 @@ export const audiencePathways: AudiencePathway[] = [
     pitch:
       "I build bilingual (Bangla–English) AI assistants and mobile products from idea to deployment — and I lead the teams that ship them.",
     proof: [
+      "TiffinBox: team leader of an Android home-cooked food marketplace (Kotlin, Jetpack Compose, Firebase)",
       "MERCY: hybrid-RAG assistant live in production (Next.js, Neon pgvector, Gemini & Groq)",
       "Duke AI: deployed chatbot for DIU's Office of Students' Affairs",
-      "TiffinBox: team leader of an Android marketplace (Kotlin, Jetpack Compose, Firebase)",
       "Python (advanced), PyTorch, scikit-learn; FastAPI at beginner level and learning fast",
     ],
     cta: { label: "See the projects", href: "/#projects" },
@@ -48,7 +48,7 @@ export const audiencePathways: AudiencePathway[] = [
       "Presented NeuroScan, a webcam-based early stroke-sign screening tool, at IEEE ICADHI 2026 (team leader)",
       "Machine Learning at INTI Malaysia — lecturer-noted strength in concepts and data-driven reasoning",
       "Supervised learning and data analysis are my strongest areas; unsupervised learning and RL are growing",
-      "Executive Member & AI Developer, Daffodil AI Club — builder of D.A.I.C, the club's voice assistant",
+      "Executive Member & AI Developer, Daffodil AI Club — AI community building and hands-on workshops",
     ],
     cta: { label: "Research interests", href: "/#research" },
   },
